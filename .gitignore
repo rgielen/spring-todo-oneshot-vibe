@@ -39,6 +39,4 @@ spring.log
 .env
 
 # Claude Code specific
-.claude/
-.sidecar/
-.todos/
+*.local.*

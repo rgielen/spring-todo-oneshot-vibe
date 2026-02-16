@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <div th:fragment="todo-list">
+        <div th:if="${todos.isEmpty()}" class="empty-state">
+            <p>📭 No todos found. Add your first todo above!</p>
+        </div>
+
+        <div th:if="${!todos.isEmpty()}" class="todos">
+            <div th:each="todo : ${todos}"
+                 th:replace="~{fragments/todo-item :: todo-item(todo=${todo})}">
+            </div>
+        </div>
+    </div>
+</body>
+</html>

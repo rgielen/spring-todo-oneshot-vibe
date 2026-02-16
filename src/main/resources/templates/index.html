@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo Application</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 Todo Application</h1>
+            <p class="subtitle">Manage your tasks efficiently with HTMx</p>
+        </header>
+
+        <main>
+            <!-- Add New Todo Form -->
+            <section class="add-todo-section">
+                <h2>Add New Todo</h2>
+                <div th:replace="~{fragments/todo-form :: todo-form}"></div>
+            </section>
+
+            <!-- View Toggle -->
+            <section class="view-toggle">
+                <button
+                    class="toggle-btn active"
+                    hx-get="/todos/list?showOnlyOpen=false"
+                    hx-target="#todo-list"
+                    hx-swap="innerHTML"
+                    onclick="setActiveToggle(this)">
+                    All Todos
+                </button>
+                <button
+                    class="toggle-btn"
+                    hx-get="/todos/list?showOnlyOpen=true"
+                    hx-target="#todo-list"
+                    hx-swap="innerHTML"
+                    onclick="setActiveToggle(this)">
+                    Open Only
+                </button>
+            </section>
+
+            <!-- Todo List -->
+            <section class="todo-list-section">
+                <div id="todo-list" hx-get="/todos/list?showOnlyOpen=false" hx-trigger="load">
+                    <!-- Todos will be loaded here -->
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Built with Spring Boot 3 & HTMx | <a href="/api/todos" target="_blank">REST API</a></p>
+        </footer>
+    </div>
+
+    <script>
+        function setActiveToggle(button) {
+            document.querySelectorAll('.toggle-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            button.classList.add('active');
+        }
+    </script>
+</body>
+</html>

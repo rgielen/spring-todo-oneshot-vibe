@@ -37,3 +37,8 @@ spring.log
 *.swo
 *~
 .env
+
+# Claude Code specific
+.claude/
+.sidecar/
+.todos/
